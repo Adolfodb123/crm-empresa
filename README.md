@@ -61,15 +61,6 @@ php artisan serve
 Abrir en el navegador:
 http://127.0.0.1:8000 (127.0.0.1 in Bing)
 
-USUARIO Y CONTRASEÑA DE PRUEBA
-
-Si tu proyecto incluye autenticación, puedes usar:
-
-Usuario: admin@example.com
-Contraseña: password
-
-(Si no usas login, puedes eliminar esta sección.)
-
 AUTOR
 
 Proyecto desarrollado por Adolfo para la asignatura de Empresariales.
