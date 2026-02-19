@@ -1,45 +1,60 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="d-flex justify-content-between mb-3">
-    <h1>Proveedores</h1>
-    <a href="{{ route('proveedores.create') }}" class="btn btn-primary">Nuevo Proveedor</a>
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Proveedores</h1>
+    <a href="{{ route('proveedores.create') }}" 
+       class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Nuevo Proveedor
+    </a>
 </div>
 
 @if(session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
+    <div class="bg-green-100 text-green-800 px-4 py-2 rounded mb-4">
+        {{ session('success') }}
+    </div>
 @endif
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Email</th>
-            <th>Teléfono</th>
-            <th>Dirección</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($proveedores as $proveedor)
-        <tr>
-            <td>{{ $proveedor->id }}</td>
-            <td>{{ $proveedor->nombre }}</td>
-            <td>{{ $proveedor->email }}</td>
-            <td>{{ $proveedor->telefono }}</td>
-            <td>{{ $proveedor->direccion }}</td>
-            <td>
-                <a href="{{ route('proveedores.edit', $proveedor) }}" class="btn btn-warning btn-sm">Editar</a>
+<div class="overflow-x-auto bg-white shadow rounded-lg">
+    <table class="min-w-full border border-gray-300">
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="px-4 py-2 border">ID</th>
+                <th class="px-4 py-2 border">Nombre</th>
+                <th class="px-4 py-2 border">Email</th>
+                <th class="px-4 py-2 border">Teléfono</th>
+                <th class="px-4 py-2 border">Dirección</th>
+                <th class="px-4 py-2 border">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($proveedores as $proveedor)
+            <tr class="border">
+                <td class="px-4 py-2 border">{{ $proveedor->id }}</td>
+                <td class="px-4 py-2 border">{{ $proveedor->nombre }}</td>
+                <td class="px-4 py-2 border">{{ $proveedor->email }}</td>
+                <td class="px-4 py-2 border">{{ $proveedor->telefono }}</td>
+                <td class="px-4 py-2 border">{{ $proveedor->direccion }}</td>
+                <td class="px-4 py-2 border">
+                    <a href="{{ route('proveedores.edit', $proveedor) }}" 
+                       class="text-yellow-600 hover:underline mr-3">
+                        Editar
+                    </a>
 
-                <form action="{{ route('proveedores.destroy', $proveedor) }}" method="POST" style="display:inline-block">
-                    @csrf
-                    @method('DELETE')
-                    <button class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar proveedor?')">Eliminar</button>
-                </form>
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
+                    <form action="{{ route('proveedores.destroy', $proveedor) }}" 
+                          method="POST" class="inline">
+                        @csrf
+                        @method('DELETE')
+                        <button class="text-red-600 hover:underline"
+                                onclick="return confirm('¿Eliminar proveedor?')">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
 @endsection
+

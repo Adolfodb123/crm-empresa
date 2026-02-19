@@ -1,48 +1,63 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>Editar Factura</h1>
+<h1 class="text-2xl font-bold mb-6">Editar Factura</h1>
 
-<form action="{{ route('facturas.update', $factura) }}" method="POST">
+<form action="{{ route('facturas.update', $factura) }}" method="POST" class="space-y-5">
     @csrf
-    @method('PUT')
+    @method('PATCH')
 
-    <div class="mb-3">
-        <label>Cliente</label>
-        <select name="cliente_id" class="form-control">
+    <div>
+        <label class="block font-semibold mb-1">Cliente</label>
+        <select name="cliente_id"
+                class="w-full border border-gray-300 rounded px-3 py-2 bg-white focus:ring focus:ring-blue-300">
             @foreach($clientes as $cliente)
-                <option value="{{ $cliente->id }}" {{ $cliente->id == $factura->cliente_id ? 'selected' : '' }}>
+                <option value="{{ $cliente->id }}" 
+                    {{ $cliente->id == $factura->cliente_id ? 'selected' : '' }}>
                     {{ $cliente->nombre }}
                 </option>
             @endforeach
         </select>
     </div>
 
-    <div class="mb-3">
-        <label>Número</label>
-        <input type="text" name="numero" class="form-control" value="{{ $factura->numero }}">
+    <div>
+        <label class="block font-semibold mb-1">Número</label>
+        <input type="text" name="numero" value="{{ $factura->numero }}"
+               class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
     </div>
 
-    <div class="mb-3">
-        <label>Fecha</label>
-        <input type="date" name="fecha" class="form-control" value="{{ $factura->fecha }}">
+    <div>
+        <label class="block font-semibold mb-1">Fecha</label>
+        <input type="date" name="fecha" value="{{ $factura->fecha }}"
+               class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
     </div>
 
-    <div class="mb-3">
-        <label>Importe</label>
-        <input type="number" step="0.01" name="importe" class="form-control" value="{{ $factura->importe }}">
+    <div>
+        <label class="block font-semibold mb-1">Importe</label>
+        <input type="number" step="0.01" name="importe" value="{{ $factura->importe }}"
+               class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
     </div>
 
-    <div class="mb-3">
-        <label>Estado</label>
-        <select name="estado" class="form-control">
+    <div>
+        <label class="block font-semibold mb-1">Estado</label>
+        <select name="estado"
+                class="w-full border border-gray-300 rounded px-3 py-2 bg-white focus:ring focus:ring-blue-300">
             <option value="pendiente" {{ $factura->estado == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
             <option value="pagada" {{ $factura->estado == 'pagada' ? 'selected' : '' }}>Pagada</option>
             <option value="vencida" {{ $factura->estado == 'vencida' ? 'selected' : '' }}>Vencida</option>
         </select>
     </div>
 
-    <button class="btn btn-primary">Actualizar</button>
-    <a href="{{ route('facturas.index') }}" class="btn btn-secondary">Volver</a>
+    <div class="flex gap-3">
+        <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            Actualizar
+        </button>
+
+        <a href="{{ route('facturas.index') }}"
+           class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+            Volver
+        </a>
+    </div>
 </form>
 @endsection
+

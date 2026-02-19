@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
-<h1>Editar Empleado</h1>
+<h1 class="text-2xl font-bold mb-6">Editar Empleado</h1>
 
 @if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
+    <div class="bg-red-100 text-red-800 px-4 py-3 rounded mb-4">
+        <ul class="list-disc pl-5">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
@@ -13,31 +13,45 @@
     </div>
 @endif
 
-<form action="{{ route('empleados.update', $empleado) }}" method="POST">
+<form action="{{ route('empleados.update', $empleado) }}" method="POST" class="space-y-5">
     @csrf
-    @method('PUT')
+    @method('PATCH')
 
-    <div class="mb-3">
-        <label>Nombre</label>
-        <input type="text" name="nombre" class="form-control" value="{{ $empleado->nombre }}">
+    <div>
+        <label class="block font-semibold mb-1">Nombre</label>
+        <input type="text" name="nombre" value="{{ $empleado->nombre }}"
+               class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
     </div>
 
-    <div class="mb-3">
-        <label>Puesto</label>
-        <input type="text" name="puesto" class="form-control" value="{{ $empleado->puesto }}">
+    <div>
+        <label class="block font-semibold mb-1">Puesto</label>
+        <input type="text" name="puesto" value="{{ $empleado->puesto }}"
+               class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
     </div>
 
-    <div class="mb-3">
-        <label>Email</label>
-        <input type="email" name="email" class="form-control" value="{{ $empleado->email }}">
+    <div>
+        <label class="block font-semibold mb-1">Email</label>
+        <input type="email" name="email" value="{{ $empleado->email }}"
+               class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
     </div>
 
-    <div class="mb-3">
-        <label>Teléfono</label>
-        <input type="text" name="telefono" class="form-control" value="{{ $empleado->telefono }}">
+    <div>
+        <label class="block font-semibold mb-1">Teléfono</label>
+        <input type="text" name="telefono" value="{{ $empleado->telefono }}"
+               class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
     </div>
 
-    <button class="btn btn-primary">Actualizar</button>
-    <a href="{{ route('empleados.index') }}" class="btn btn-secondary">Volver</a>
+    <div class="flex gap-3">
+        <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            Actualizar
+        </button>
+
+        <a href="{{ route('empleados.index') }}" 
+           class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+            Volver
+        </a>
+    </div>
 </form>
 @endsection
+
+

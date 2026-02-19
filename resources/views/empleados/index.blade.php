@@ -1,45 +1,79 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Empleados
+        </h2>
+    </x-slot>
 
-@section('content')
-<div class="d-flex justify-content-between mb-3">
-    <h1>Empleados</h1>
-    <a href="{{ route('empleados.create') }}" class="btn btn-primary">Nuevo Empleado</a>
-</div>
+    <div class="py-6">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
+                    <div class="flex justify-between mb-4">
+                        <h3 class="text-2xl font-bold">Empleados</h3>
 
-@if(session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-@endif
+                        <!-- TODOS PUEDEN CREAR -->
+                        <a href="{{ route('empleados.create') }}" 
+                           class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                            Nuevo Empleado
+                        </a>
+                    </div>
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Puesto</th>
-            <th>Email</th>
-            <th>Teléfono</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($empleados as $empleado)
-        <tr>
-            <td>{{ $empleado->id }}</td>
-            <td>{{ $empleado->nombre }}</td>
-            <td>{{ $empleado->puesto }}</td>
-            <td>{{ $empleado->email }}</td>
-            <td>{{ $empleado->telefono }}</td>
-            <td>
-                <a href="{{ route('empleados.edit', $empleado) }}" class="btn btn-warning btn-sm">Editar</a>
+                    @if(session('success'))
+                        <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+                            {{ session('success') }}
+                        </div>
+                    @endif
 
-                <form action="{{ route('empleados.destroy', $empleado) }}" method="POST" style="display:inline-block">
-                    @csrf
-                    @method('DELETE')
-                    <button class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar empleado?')">Eliminar</button>
-                </form>
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
-@endsection
+                    <div class="overflow-x-auto">
+                        <table class="w-full table-auto border-collapse border border-gray-300">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="border px-4 py-2">ID</th>
+                                    <th class="border px-4 py-2">Nombre</th>
+                                    <th class="border px-4 py-2">Puesto</th>
+                                    <th class="border px-4 py-2">Email</th>
+                                    <th class="border px-4 py-2">Teléfono</th>
+                                    <th class="border px-4 py-2">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($empleados as $empleado)
+                                <tr class="hover:bg-gray-100">
+                                    <td class="border px-4 py-2">{{ $empleado->id }}</td>
+                                    <td class="border px-4 py-2">{{ $empleado->nombre }}</td>
+                                    <td class="border px-4 py-2">{{ $empleado->puesto }}</td>
+                                    <td class="border px-4 py-2">{{ $empleado->email }}</td>
+                                    <td class="border px-4 py-2">{{ $empleado->telefono }}</td>
+
+                                    <td class="border px-4 py-2">
+
+                                        <!-- TODOS PUEDEN EDITAR -->
+                                        <a href="{{ route('empleados.edit', $empleado) }}" 
+                                           class="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-sm">
+                                            Editar
+                                        </a>
+
+                                        <!-- TODOS PUEDEN BORRAR -->
+                                        <form action="{{ route('empleados.destroy', $empleado) }}" 
+                                              method="POST" style="display:inline-block">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-sm"
+                                                    onclick="return confirm('¿Eliminar empleado?')">
+                                                Eliminar
+                                            </button>
+                                        </form>
+
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
